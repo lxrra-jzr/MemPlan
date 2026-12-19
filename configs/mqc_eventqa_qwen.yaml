@@ -1,0 +1,33 @@
+experiment:
+  seed: 20260812
+  domains: [EventQA]
+  single_seed_override: true
+
+retrieval:
+  top_k: 3
+  max_evidence_words: 900
+
+answer:
+  model: Qwen/Qwen3-4B-Instruct-2507
+  revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  dtype: bfloat16
+  max_input_tokens: 3072
+  max_new_tokens: 40
+  batch_size: 16
+  do_sample: false
+
+judge:
+  model: microsoft/Phi-4-mini-instruct
+  revision: cfbefacb99257ffa30c83adab238a50856ac3083
+  dtype: bfloat16
+  max_input_tokens: 768
+  max_new_tokens: 8
+  batch_size: 32
+
+evaluation:
+  bootstrap_samples: 10000
+  programmatic_f1_threshold: 0.72
+  primary_metric: eventqa_recall
+  judge_is_secondary: true
+  primary_sampling_unit: query
+  note: Official EventQA containment recall with a frozen local reader and shared evidence.

@@ -1,0 +1,95 @@
+{
+  "protocol_revision": "mqc_eventqa_v2",
+  "frozen_before_full_evaluation": true,
+  "dataset": {
+    "hub_id": "ai-hyz/MemoryAgentBench",
+    "hub_revision": "7ea066982b140a19337e17e60d45d4076e042faf",
+    "config": "Accurate_Retrieval",
+    "split": "test",
+    "source": "eventqa_full",
+    "license": "mit",
+    "contexts": 5,
+    "questions_per_context": 100,
+    "questions": 500
+  },
+  "official_repository": {
+    "url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
+    "revision": "fe1735de8cf8b9908e1e3d3b5612afc815698062"
+  },
+  "chunking": {
+    "unit": "whitespace_words",
+    "chunk_words": 384,
+    "overlap_words": 64,
+    "stride_words": 320,
+    "rationale": "Approximately 512 English subword tokens per chunk; ordered, deterministic, and shared by all methods."
+  },
+  "retrieval": {
+    "methods": [
+      "content_bm25",
+      "dense_bge",
+      "hybrid_rrf",
+      "reranked_rag",
+      "candidate_retrieval",
+      "memory_query_compiler"
+    ],
+    "top_k_candidates": 24,
+    "rrf_k0": 60,
+    "max_evidence_words": 900,
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "dense_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dense_batch_size": 128,
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "reranker_candidates": 24,
+    "reranker_batch_size": 32
+  },
+  "candidate_retrieval": {
+    "description": "Retrieve each listed event independently and rank source spans by the strongest option-to-source match.",
+    "candidate_pool_per_option": 3
+  },
+  "memory_query_compiler": {
+    "operator": "successor",
+    "operands": [
+      "last_observed_event",
+      "candidate_events"
+    ],
+    "anchor_candidates": 8,
+    "history_gap_penalty": 0.001,
+    "candidate_pool_per_option": 3,
+    "order_constraint": "select the highest-scoring anchor that admits a retrieved successor; use global monotone history alignment as a fallback; require the successor source position to follow the anchor",
+    "execution_output": "source-grounded selected event plus anchor and successor provenance",
+    "may_read": [
+      "question",
+      "source_chunks",
+      "source_order"
+    ],
+    "may_not_read": [
+      "reference_answer",
+      "judge_output",
+      "evaluation_label"
+    ]
+  },
+  "reader_protocol": {
+    "readers": [
+      "Qwen/Qwen3-4B-Instruct-2507",
+      "mistralai/Mistral-7B-Instruct-v0.3"
+    ],
+    "judge": "microsoft/Phi-4-mini-instruct",
+    "max_input_tokens": 3072,
+    "max_new_tokens": 40,
+    "decoding": "greedy",
+    "seed": 20260812,
+    "external_api_calls": 0
+  },
+  "evaluation": {
+    "primary_metric": "eventqa_recall",
+    "secondary_metrics": [
+      "normalized_exact_match",
+      "token_f1",
+      "local_judge_accuracy"
+    ],
+    "bootstrap_samples": 10000,
+    "paired_unit": "question",
+    "significance_test": "exact_two_sided_mcnemar"
+  }
+}

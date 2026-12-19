@@ -1,0 +1,35 @@
+experiment:
+  seed: 20260812
+  domains: [EventQA]
+  single_seed_override: true
+
+retrieval:
+  top_k: 3
+  max_evidence_words: 900
+
+answer:
+  model: mistralai/Mistral-7B-Instruct-v0.3
+  revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+  dtype: bfloat16
+  max_input_tokens: 3072
+  max_new_tokens: 40
+  batch_size: 4
+  do_sample: false
+  system_prompt_delivery: auto_preserve
+
+judge:
+  model: microsoft/Phi-4-mini-instruct
+  revision: cfbefacb99257ffa30c83adab238a50856ac3083
+  dtype: bfloat16
+  max_input_tokens: 768
+  max_new_tokens: 8
+  batch_size: 12
+  system_prompt_delivery: auto_preserve
+
+evaluation:
+  bootstrap_samples: 10000
+  programmatic_f1_threshold: 0.72
+  primary_metric: eventqa_recall
+  judge_is_secondary: true
+  primary_sampling_unit: query
+  note: Official EventQA containment recall with a frozen second-family reader.

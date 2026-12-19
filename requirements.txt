@@ -1,0 +1,14 @@
+# Python 3.10. Install the PyTorch build for your device first.
+torch>=2.1.2
+numpy>=1.24,<2
+scipy==1.15.3
+scikit-learn==1.6.1
+transformers==4.53.3
+sentence-transformers==3.4.1
+accelerate==1.8.1
+sentencepiece>=0.2
+rank-bm25==0.2.2
+PyYAML==6.0.2
+python-dateutil>=2.8
+pyarrow>=14
+pytest>=8,<9

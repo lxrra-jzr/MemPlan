@@ -1,0 +1,39 @@
+experiment:
+  seed: 20260812
+  domains: [LongMTBenchPlus]
+  single_seed_override: true
+
+retrieval:
+  top_k: 10
+  max_evidence_words: 900
+  candidate_k: 240
+  rrf_k0: 60
+  dense_model: BAAI/bge-small-en-v1.5
+  dense_revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  dense_batch_size: 256
+
+answer:
+  model: Qwen/Qwen3-4B-Instruct-2507
+  revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  dtype: bfloat16
+  max_input_tokens: 3072
+  max_new_tokens: 112
+  batch_size: 12
+  do_sample: false
+
+judge:
+  model: microsoft/Phi-4-mini-instruct
+  revision: cfbefacb99257ffa30c83adab238a50856ac3083
+  dtype: bfloat16
+  max_input_tokens: 3072
+  max_new_tokens: 8
+  batch_size: 12
+
+evaluation:
+  bootstrap_samples: 10000
+  programmatic_f1_threshold: 0.72
+  primary_metric: local_judge_accuracy
+  judge_is_secondary: false
+  judge_calibration: deterministic_subsets_only
+  primary_sampling_unit: query
+  note: Long-MT-Bench+ uses a longer judge context for its long reference answers.
